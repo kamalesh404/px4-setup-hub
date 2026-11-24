@@ -45,3 +45,14 @@ def test_telemetry_cell_voltage_calculation():
     assert telemetry.cell_voltage_v(telemetry.battery_cell_count) == 4.06
     assert telemetry.cell_voltage_v(0) == 0.0
     assert TelemetryData().cell_voltage_v() == 0.0
+
+
+def test_flight_endurance_estimator():
+    telem = TelemetryData(
+        battery_voltage_v=15.8,
+        battery_current_a=15.0,
+        battery_remaining_pct=80.0
+    )
+    est = telem.estimate_flight_time_min(battery_capacity_mah=5000.0)
+    assert est > 0.0
+    assert est == 16.0
