@@ -215,3 +215,11 @@ class ParametersView(QWidget):
             for name, p in sorted(self._parameters.items()):
                 f.write(f"1\t1\t{name}\t{p.value}\t6\n")
         QMessageBox.information(self, "Export Complete", f"Successfully exported parameters to:\n{path}")
+
+
+    def filter_parameters_by_prefix(self, params: dict, prefix: str) -> dict:
+        """Filter vehicle parameter dictionary by subsystem namespace prefix (e.g., 'MC_', 'CAL_')."""
+        if not prefix:
+            return params
+        p_upper = prefix.strip().upper()
+        return {k: v for k, v in params.items() if k.upper().startswith(p_upper)}
