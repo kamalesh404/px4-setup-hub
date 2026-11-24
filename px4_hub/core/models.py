@@ -146,3 +146,11 @@ class CalibrationProgress:
     is_done: bool = False
     is_error: bool = False
     error_message: str = ""
+
+
+    def estimate_flight_time_min(self, battery_capacity_mah: float = 4500.0) -> float:
+        """Estimate endurance in minutes based on battery remaining percentage and average current."""
+        if self.battery_current_a <= 0.5 or battery_capacity_mah <= 0:
+            return 0.0
+        remaining_ah = (battery_capacity_mah / 1000.0) * (self.battery_remaining_pct / 100.0)
+        return round((remaining_ah / self.battery_current_a) * 60.0, 1)
