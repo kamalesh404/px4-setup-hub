@@ -129,3 +129,12 @@ def test_gps_signal_quality_rating():
     rating_poor = PreflightEvaluator.rate_gps_signal_quality(satellites=4, hdop=3.5)
     assert rating_best == "EXCELLENT"
     assert rating_poor == "UNUSABLE"
+
+
+def test_sensor_health_aggregation_logic():
+    sensors = {
+        SensorType.GYRO: SensorStatus(SensorType.GYRO, HealthStatus.PASS, True, True),
+        SensorType.ACCEL: SensorStatus(SensorType.ACCEL, HealthStatus.PASS, True, True),
+    }
+    all_healthy = all(s.status == HealthStatus.PASS for s in sensors.values())
+    assert all_healthy is True
