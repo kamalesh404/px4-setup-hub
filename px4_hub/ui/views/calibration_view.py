@@ -189,3 +189,8 @@ class CalibrationView(QWidget):
             else:
                 self.cal_badge.set_status(HealthStatus.PASS)
                 self.lbl_instruction.setText(f"✓ {p.calibration_type} Calibrated Successfully!")
+
+
+    def get_compass_orientation_labels(self) -> list:
+        """Return canonical six-axis vehicle orientations for mag calibration."""
+        return ["Nose Down", "Nose Up", "Left Side", "Right Side", "Level", "Upside Down"]
